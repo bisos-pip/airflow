@@ -175,7 +175,7 @@ See the =cbm-authorship= and =sysd-pcs-authorship= skills for the mechanics.
 =airflow-assemble.cs -i fullUpdate= runs two steps:
 
 - =hereDns()= runs =airflow-here-dns.pcs -i dnsCap_update= --- wraps
-  =bisos.dnsCap=, resolving the FQDN (=airflow.here=) via =/etc/hosts=
+  =bisos.dnsCap=, resolving the FQDN (=airflow.internal=) via =/etc/hosts=
   (=DnsSpecMethod.etcHosts=), not real DNS.
 - =webVirtDom()= runs =airflow-wvd.pcs -i configFileUpdate --cls="configFile_nginxVd" --runAs=root=
   then =-i webVd_enable= --- wraps =bisos.webCap=, building an nginx vhost with

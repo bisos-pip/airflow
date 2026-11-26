@@ -47,7 +47,7 @@ Run Airflow CLI commands as =airflow= with the units' environment (=/etc/default
 
 Known conflicts with the actual installation:
 - =airflow users create= belongs to the FAB auth manager. The installation uses Airflow 3's =SimpleAuthManager=; the admin password is in =/opt/airflow/simple_auth_manager_passwords.json.generated= (=airflow-sbom.pcs -i adminPasswd=).
-- =web_server_host= / =web_server_port= are Airflow 2 =[webserver]= options. The api-server listens on the =bisos.banna=-assigned port and the UI is reached through the nginx vhost (=http://airflow.here=), not by binding =0.0.0.0:8080=.
+- =web_server_host= / =web_server_port= are Airflow 2 =[webserver]= options. The api-server listens on the =bisos.banna=-assigned port and the UI is reached through the nginx vhost (=http://airflow.internal=), not by binding =0.0.0.0:8080=.
 - =/home/airflow/scripts/...= is not a package-defined location.
 ** -B|
 * +

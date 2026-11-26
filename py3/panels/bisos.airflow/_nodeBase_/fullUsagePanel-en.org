@@ -46,7 +46,7 @@
 =bisos.airflow= installs and runs Apache Airflow (3.x) on a single Debian host as a BISOS
 Capability Bundle. Airflow runs as the =airflow= system account with =AIRFLOW_HOME=/opt/airflow=
 and a PostgreSQL metadata DB, and each Airflow role (db migrate, api-server, scheduler,
-triggerer, dag-processor) is its own systemd unit. =airflow.here= is exposed through
+triggerer, dag-processor) is its own systemd unit. =airflow.internal= is exposed through
 an nginx vhost. A CBM leaf under =/bisos/platform/sys/cbm/collective/hereWeb/airflow/=
 materializes the whole bundle by pointing at the package's =airflow-cbs.pcs=.
 

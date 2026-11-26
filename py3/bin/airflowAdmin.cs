@@ -3,7 +3,7 @@
 
 """ #+begin_org
 * ~[Summary]~ :: A =CmndSvc= for admin-facing information about this host's
-  =airflow.here= standalone×systemd Airflow installation: service status,
+  =airflow.internal= standalone×systemd Airflow installation: service status,
   log/dag locations, and users.
 #+end_org """
 
@@ -52,7 +52,7 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 """ #+begin_org
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
-This is an admin-facing =CmndSvc= for this host's =airflow.here= standalone×systemd
+This is an admin-facing =CmndSvc= for this host's =airflow.internal= standalone×systemd
 Airflow installation: where the DAGs and logs live, links for operating the
 =airflow-*-sysd.pcs= units, and where to find/manage users (with the initial
 default admin password, if one was set at first =airflow users create=). It is a

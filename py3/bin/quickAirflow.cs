@@ -53,7 +53,7 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
 This is a =CmndSvc= that provides a quick cheat-sheet of direct =airflow= CLI
-and =systemctl=/=journalctl= commands for the =airflow.here= standalone×systemd
+and =systemctl=/=journalctl= commands for the =airflow.internal= standalone×systemd
 installation on this host. It is a starting-point converted from
 =bisos.dockerProc='s =dockerCmnds.cs=; it will be expanded as bisos.airflow
 develops.

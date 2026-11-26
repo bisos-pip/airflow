@@ -52,7 +52,7 @@ namedGraphsList = [
     ng("airflowCapabilityMaterialization",
        func=lambda: airflowCapabilityMaterialization(),
        title="bisos.airflow Capability Materialization",
-       caption="Top-down layering of airflow.here's Capability Materialization: "
+       caption="Top-down layering of airflow.internal's Capability Materialization: "
                "the planted CBM pointer leaf (cbmProc.spcs) at the top points to "
                "(does not duplicate) the CBS (airflow-cbs.pcs), which declares the "
                "bundle of sbom, the 4 airflow-*-sysd.pcs units, and the assemble "

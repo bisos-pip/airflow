@@ -26,7 +26,7 @@ installed as independent host =systemd= units rather than one monolithic
 (=cbmProc.spcs=) subprocess-invokes a Capability Bundle Specification
 (=airflow-cbs.pcs=) which declares package installation (sbom), the five
 =systemd= units, and the assembly step needed to bring up a working
-=airflow.here= installation on a single host. This gives independent
+=airflow.internal= installation on a single host. This gives independent
 start/stop/status and independent logs per role, without the operational
 overhead of a distributed executor (Celery/Kubernetes) or containers.
 
@@ -43,7 +43,7 @@ Blee panel.
 
 * Capability Materialization
 
-The figure below shows the top-down layering of =airflow.here='s Capability
+The figure below shows the top-down layering of =airflow.internal='s Capability
 Materialization: the planted CBM pointer leaf
 (=/bisos/platform/sys/cbm/collective/hereWeb/airflow/cbmProc.spcs=) points to
 (and does *not* duplicate) the CBS (=py3/bin/airflow-cbs.pcs=), which declares
@@ -118,7 +118,7 @@ pure: importing it has no side effects and touches no host state.
 | =AIRFLOW_HOME=       | =home= (=/opt/airflow=), with =dagsDir= and =logsDir=       |
 | Environment file     | =envFile= (=/etc/default/airflow=)                           |
 | Python venv, binary  | =virtenv= (=/bisos/venv/py3/asc=), =binPath=                 |
-| fqdn, port           | =fqdn= (=airflow.here=), =portNu= (from =bisos.banna=)       |
+| fqdn, port           | =fqdn= (=airflow.internal=), =portNu= (from =bisos.banna=)       |
 | Metadata DB          | =pgConnStr=                                                  |
 | URLs                 | =baseUrl=, =executionApiUrl=                                 |
 | Version floor        | =minVersion= (=3.0=), =pipVersionSpec= (=>=3.0=)             |
@@ -175,15 +175,15 @@ pipx install bisos.airflow
 
 The following commands are made available:
 
-- =airflowAdmin.cs= --- day-to-day admin CS for this host's =airflow.here= installation.
+- =airflowAdmin.cs= --- day-to-day admin CS for this host's =airflow.internal= installation.
 - =quickAirflow.cs= --- direct-command cheat sheet for the =airflow= CLI and its =systemd= units.
 - =airflow-cbs.pcs= --- Capability Bundle Specification: declares sbom + the 5 sysd units + assemble.
 - =cbmProc-airflow.spcs= --- planted CBM pointer that materializes the CBS at this host.
 - =airflow-sbom.pcs= --- package installation via [[https://github.com/bisos-pip/sbom][bisos.sbom]], plus the =airflow= account, =/etc/default/airflow= and the PostgreSQL metadata DB.
 - =airflow-db-sysd.pcs=, =airflow-webserver-sysd.pcs=, =airflow-scheduler-sysd.pcs=, =airflow-triggerer-sysd.pcs=, =airflow-dag-processor-sysd.pcs= --- the 5 systemd units.
 - =airflow-assemble.cs= --- assembly/glue step (DNS + nginx vhost).
-- =airflow-here-dns.pcs= --- registers the =.here= fake-domain DNS entry (=airflow.here=).
-- =airflow-wvd.pcs= --- the nginx virtual host for =airflow.here= (via [[https://github.com/bisos-pip/webCap][bisos.webCap]]).
+- =airflow-here-dns.pcs= --- registers the =.internal= fake-domain DNS entry (=airflow.internal=).
+- =airflow-wvd.pcs= --- the nginx virtual host for =airflow.internal= (via [[https://github.com/bisos-pip/webCap][bisos.webCap]]).
 
 * Usage
 
@@ -224,8 +224,8 @@ to be expanded as the package develops):
 - =py3/bin/airflow-db-sysd.pcs= --- oneshot DB migration unit.
 - =py3/bin/airflow-webserver-sysd.pcs=, =airflow-scheduler-sysd.pcs=, =airflow-triggerer-sysd.pcs=, =airflow-dag-processor-sysd.pcs= --- the four long-running units.
 - =py3/bin/airflow-assemble.cs= --- assembly/glue step (DNS + nginx vhost).
-- =py3/bin/airflow-here-dns.pcs= --- =.here= fake-domain DNS registration for =airflow.here=.
-- =py3/bin/airflow-wvd.pcs= --- nginx virtual host for =airflow.here=.
+- =py3/bin/airflow-here-dns.pcs= --- =.internal= fake-domain DNS registration for =airflow.internal=.
+- =py3/bin/airflow-wvd.pcs= --- nginx virtual host for =airflow.internal=.
 - =py3/images/airflow-graphviz.pcs= --- source for the Capability Materialization figure.
 - =py3/tests/verify.sh= --- smoke test for =airflowAdmin.cs=, =quickAirflow.cs= and =airflowInfo=.
 - =py3/setup.py=, =py3/pypiProc.sh= --- PyPI packaging (setup.py is dblock-driven; do not hand-edit).

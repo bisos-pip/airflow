@@ -62,7 +62,7 @@ class AirflowInfo:
     # The shared venv Airflow is installed into. Deliberately not per-application.
     virtenv: pathlib.Path = pathlib.Path("/bisos/venv/py3/asc")
 
-    fqdn: str = "airflow.here"
+    fqdn: str = bannaTcpPorts.hereFqdn('airflow')     # airflow.internal
 
     # api-server, dag-processor and the Task Execution API only exist from Airflow 3.
     minVersion: str = "3.0"

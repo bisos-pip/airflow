@@ -25,6 +25,9 @@ This file is maintained by Claude. Updates are typically triggered by the
 Last updated: 2026-10-03.
 
 * Current State
+- 2026-11-26 (from a bisos-pip/b session): every =<name>.here= in this repo is now =<name>.internal=
+  (=.here= is an https-only gTLD in Chrome; bisos-pip/banna AI-WorkPlan.org Stage 4, banna's
+  =tcpPorts.hereFqdn=). Text renamed, not tested here; AI-WorkPlan.org keeps =.here= as history.
 
   =bisos.airflow= runs a single-host Airflow 3 as the =airflow= system
   account, with =AIRFLOW_HOME=/opt/airflow=, a PostgreSQL metadata DB and five
@@ -123,7 +126,7 @@ Last updated: 2026-10-03.
   all passed when run on their own).
 
   - Code is in =py3/bin/=, plus the library in =py3/bisos/airflow/=. Port from
-    =bisos.banna= =tcpPortsList['airflow']= (24006); FQDN =airflow.here=.
+    =bisos.banna= =tcpPortsList['airflow']= (24006); FQDN =airflow.internal=.
   - =airflow-db= is a oneshot =db migrate= after =postgresql.service=; the other
     four =Requires=/=After= it.
   - Docs: =README.org= and Blee panels under =py3/panels/bisos.airflow/=
@@ -140,7 +143,7 @@ Last updated: 2026-10-03.
   - PostgreSQL metadata DB: database =airflow=, 58 tables, peer auth. The old
     =/opt/airflow/airflow.db= has been untouched since 2026-09-12. Instance
     executor: =LocalExecutor= (set in =airflow.cfg=, not by the package).
-  - =SimpleAuthManager=; UI at =http://airflow.here= via nginx.
+  - =SimpleAuthManager=; UI at =http://airflow.internal= via nginx.
   - The CBM leaf's =cbmProc.status= logs successful =cbs_materialize= runs on
     2026-09-30. Unit files date from 2026-09-11/12, so no root-era units were
     ever re-materialized from the stale asc copies.

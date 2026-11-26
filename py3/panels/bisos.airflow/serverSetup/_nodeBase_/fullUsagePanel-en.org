@@ -51,11 +51,11 @@ size/scope profiles; the columns are *how the Airflow processes are supervised*.
 |  Scale \\ Supervision | =userSelf= (manual/foreground)  | =systemd= (host-native units)    | =container= (docker/podman/k8s)  |
 |----------------+---------------------------------+---------------------------------+---------------------------------|
 | small-dev      | =airflow standalone= in a shell  | single dev-mode systemd unit     | one all-in-one container image   |
-| standalone     | =airflow webserver=/=scheduler= by hand | *what we have for airflow.here* → | podman/docker-compose, one host  |
+| standalone     | =airflow webserver=/=scheduler= by hand | *what we have for airflow.internal* → | podman/docker-compose, one host  |
 | largescale     | not applicable                  | systemd units per host, Celery/K8s executor across many hosts | Kubernetes / managed Airflow (MWAA, Composer, Astronomer) |
 |----------------+---------------------------------+---------------------------------+---------------------------------|
 
-*What we have for =airflow.here=* is the *standalone × systemd* cell: a single host with
+*What we have for =airflow.internal=* is the *standalone × systemd* cell: a single host with
 no Celery/Redis, each Airflow role planted as its own =systemd= unit via a CBS/CBM
 (=airflow-cbs.pcs= / =cbmProc-airflow.spcs=), rather than one monolithic
 =airflow standalone= process. This gives independent start/stop/status and independent
