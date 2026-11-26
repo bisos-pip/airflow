@@ -493,7 +493,7 @@ class driftCheck(cs.Cmnd):
         print(f"* {envFile}")
         envText = pyRunAs.as_root_readFromFile(envFile)
         if not envText:
-            print(f"  cannot read {envFile}")
+            _problem(f"  cannot read {envFile}")
         else:
             drift = envFileDrift(envText)
             for key in drift["missing"]:
@@ -509,16 +509,36 @@ class driftCheck(cs.Cmnd):
             unitPath = pathlib.Path(f"/etc/systemd/system/airflow-{unitName}.service")
             print(f"* {unitPath}")
             if not unitPath.exists():
-                print("  not installed")
+                _problem("  not installed")
                 continue
             lacking = unitDrift(unitPath.read_text())
             if lacking:
                 for line in lacking:
-                    print(f"  missing  {line}")
+                    _problem(f"  missing  {line}")
             else:
                 print("  identity lines agree (User, Group, EnvironmentFile)")
 
+        print(_verdictLine("airflow"))
         return cmndOutcome
+
+
+# The verdict of driftCheck, for bisos.capability's cbm_verify, which reads the last line
+# "<name> verify: ok|fail ..." and not the exit code (bisos-pip/b Stage 4). A diff against a
+# generator is a finding, not a problem: hand overrides are legitimate. A problem is what
+# _problem() prints: something not installed, unreadable, unpinned or missing.
+_problems: list[str] = []
+
+
+def _problem(line: str) -> None:
+    print(line)
+    _problems.append(line.strip())
+
+
+def _verdictLine(name: str) -> str:
+    if not _problems:
+        return f"{name} verify: ok"
+    shown = "; ".join(_problems[:3]) + (f"; and {len(_problems) - 3} more" if len(_problems) > 3 else "")
+    return f"{name} verify: fail {len(_problems)} problem(s): {shown}"
 
 
 ####+BEGIN: blee:bxPanel:foldingSection :outLevel 0 :sep nil :title "Main" :anchor ""  :extraInfo "Framework DBlock"
